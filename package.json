@@ -20,6 +20,8 @@
   "main": "main.tsx",
   "scripts": {
     "dev": "vite",
+    "api:dev": "wrangler dev --config wrangler.openrouter.toml --port 8787",
+    "api:deploy": "wrangler deploy --config wrangler.openrouter.toml",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest",

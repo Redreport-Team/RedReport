@@ -55,3 +55,21 @@ Larrain, Gaspar (2025). Underreporting Might be for the Better Technological Inn
 [issues-url]: https://github.com/Redreport-Team/RedReport/issues
 [license-shield]: https://badgen.net/static/license/CC%20BY-NC-SA%203.0/yellow
 [license-url]: https://github.com/Redreport-Team/RedReport/blob/main/LICENSE
+
+
+## OpenRouter support writer
+
+The `/support` page includes the campus safety resources and a message-drafting helper. The helper calls a Cloudflare Worker at `/api/draft-support-message`; the OpenRouter key stays in the Worker environment and never enters the Vite bundle. The helper uses the OpenRouter API with the `openai/gpt-6.2-sol` model slug. Notes are sent to OpenRouter to make an editable draft; the app does not submit reports or contact anyone.
+
+### Local development
+
+1. Create an OpenRouter key at <https://openrouter.ai/keys>.
+2. Create a root-level `.dev.vars` file containing `OPENROUTER_API_KEY=your_key`. `.dev.vars` is Git-ignored; do not commit the key.
+3. In one terminal run `npm run api:dev`.
+4. In another terminal run `npm run dev`, then open <http://localhost:5173/support>.
+
+Vite proxies `/api` to the local Worker. If `OPENROUTER_API_KEY` is unset, the Worker returns a configuration error and the page displays it without losing the notes.
+
+### Deploy the API
+
+Deploy the Worker with `npm run api:deploy`, then set its secret with `npx wrangler secret put OPENROUTER_API_KEY --config wrangler.openrouter.toml`. The Worker allows the configured `FRONTEND_ORIGIN` (`https://redreport.app`) and local Vite origin. For the production site, set `VITE_OPENROUTER_API_URL` to the deployed Worker origin when building the static app, for example `https://redreport-openrouter.<your-account>.workers.dev`. Configure an appropriate Cloudflare rate limit and a spending limit on the OpenRouter key before publishing the endpoint; browser CORS rules do not prevent non-browser clients from calling a public Worker.
