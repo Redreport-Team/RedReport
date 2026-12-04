@@ -1,5 +1,6 @@
 // File Created for Joey's safety tips and a resource hub
 import React from "react";
+import SupportWriter from "./SupportWriter";
 import "./SafetyHub.css";
 
 // Function for all JS or TS functions they should handle the logic
@@ -12,6 +13,7 @@ function SafetyHub2() {
         If you feel unsafe or need immediate support, use the resources listed
         below.
       </p>
+      <SupportWriter />
       <div className="resource-columns">
         <div className="resource-section">
           <h2 className="resource-header">Sexual Harassment Resources</h2>
