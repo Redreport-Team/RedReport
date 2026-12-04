@@ -12,6 +12,7 @@ import { campuses, allBuildings } from "../../types/locations.ts";
 import { collection, query, getDocs } from "firebase/firestore";
 import { db } from "../../config/firebase.ts";
 import { isUsableReport, reportConverter } from "../../types/report.ts";
+import PoliceAlerts from "../UI/PoliceAlerts";
 import type { ReportDoc } from "../../types/report.ts";
 import {
   buildMapPoints,
@@ -330,6 +331,7 @@ function Map() {
 
   return (
     <div className="fullscreen-map-container">
+      <PoliceAlerts compact />
       {/* Filter Menu */}
       <div className="map-filter z-front">
         <div
