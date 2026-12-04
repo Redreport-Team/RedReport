@@ -3,6 +3,7 @@ import Navigation from "../UI/Navigation";
 import Hero from "../UI/Hero";
 import Mission from "../UI/Mission";
 import Timeline from "../UI/Timeline";
+import PoliceAlerts from "../UI/PoliceAlerts";
 import "../css/LandingPage.css";
 
 const LandingPage: React.FC = () => {
@@ -106,6 +107,7 @@ const LandingPage: React.FC = () => {
   return (
     <div className="landing-page">
       <Navigation />
+      <PoliceAlerts />
       <Hero />
       <Mission />
       <Timeline />

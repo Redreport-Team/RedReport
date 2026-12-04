@@ -2,6 +2,8 @@
   RewriteEngine On
   RewriteBase /
 
+  RewriteRule ^api/ndpd-alerts/?$ api/ndpd-alerts.php [L]
+
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ index.html [L]
