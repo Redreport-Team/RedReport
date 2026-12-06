@@ -2,8 +2,8 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import LandingPage from "./components/pages/LandingPage";
-import Report from "./components/pages/Report";
 import Map from "./components/pages/Map";
+import UpdatedSurvey from "./components/Features/Peter/updatedSurvey";
 import Clarity from "@microsoft/clarity";
 import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
 
@@ -19,8 +19,8 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/client/" element={<LandingPage />} />
-          <Route path="/report" element={<Report />} />
-          <Route path="/client/report" element={<Report />} />
+          <Route path="/report" element={<UpdatedSurvey />} />
+          <Route path="/client/report" element={<UpdatedSurvey />} />
           <Route path="/map" element={<Map />} />
           <Route path="/client/map" element={<Map />} />
         </Routes>
